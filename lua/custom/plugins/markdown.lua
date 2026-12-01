@@ -11,4 +11,9 @@ vim.pack.add {
   -- 'https://github.com/nvim-tree/nvim-web-devicons', -- if you prefer nvim-web-devicons
   gh 'MeanderingProgrammer/render-markdown.nvim',
 }
-require('render-markdown').setup {} -- only mandatory if you want to set custom options
+require('render-markdown').setup {
+  -- Only render in normal/command/terminal modes; insert mode shows raw markdown (plugin default, made explicit)
+  render_modes = { 'n', 'c', 't' },
+  -- Keep rendering the line under the cursor instead of revealing raw markdown there
+  anti_conceal = { enabled = false },
+}
